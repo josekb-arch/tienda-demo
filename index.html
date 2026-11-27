@@ -4,1126 +4,289 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Littium Joyeros — prueba de diseño</title>
-  <meta name="description" content="Prueba de diseño para Littium Joyería: argollas de matrimonio y anillos de compromiso elaborados artesanalmente. Esta página no es la tienda en vivo.">
+  <meta name="description" content="Prueba de diseño para Littium Joyería. Argollas de matrimonio y anillos de compromiso elaborados artesanalmente. Esta página no es la tienda en vivo.">
+  <meta name="theme-color" content="#F4D4DB">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <a class="skip" href="#coleccion">Saltar al contenido</a>
+  <p class="demo-note">Prueba de diseño, fuera de Shopify. No se puede comprar desde aquí.</p>
 
-  <div class="demo-banner">
-    Esta es una prueba de cómo podría verse la tienda, hecha fuera de Shopify. No se cambió nada en la tienda en vivo.
-    Precios y fotos son reales, tomados el 27 de noviembre de 2026 (hora de la Ciudad de México).
-  </div>
-
-  <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="#inicio" aria-label="Littium Joyeros, inicio">
-        <img src="logo.png" alt="Littium Joyeros" width="429" height="129">
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#inicio">Littium</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav-links">
+      <a href="#compromiso">Anillos</a>
+      <a href="#argollas">Argollas</a>
+      <a href="#churumbelas">Churumbelas</a>
+      <a href="#arras">Arras</a>
+      <a href="#regalos">Regalos</a>
+    </nav>
+    <div class="nav-icons">
+      <a href="#coleccion" aria-label="Buscar piezas">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-        <span></span><span></span>
-      </button>
-      <nav id="menu" class="nav">
-        <ul>
-          <li><a href="#compromiso">Compromiso</a></li>
-<li><a href="#elyella">Él y ella</a></li>
-<li><a href="#clasicas">Clásicas</a></li>
-<li><a href="#titanio">Titanio</a></li>
-<li><a href="#tungsteno">Tungsteno</a></li>
-<li><a href="#churumbelas">Churumbelas</a></li>
-<li><a href="#arras">Arras</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a class="nav-cta" href="#contacto">Cotizar</a></li>
-        </ul>
-      </nav>
+      <a href="#contacto" aria-label="Contacto">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="3.2"/><path d="M5 19.5c1.2-3.2 3.7-4.8 7-4.8s5.8 1.6 7 4.8"/></svg>
+      </a>
+      <a href="#coleccion" aria-label="Ver piezas">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 11H7L6 8z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/></svg>
+      </a>
     </div>
   </header>
 
-  <main id="contenido">
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Joyería para bodas · Ciudad de México</p>
-          <h1>El anillo con el que van a decir que sí.</h1>
-          <p class="lead">Somos fabricantes directos de argollas de matrimonio y anillos de compromiso, elaborados artesanalmente. Trabajamos con diamantes GIA y hacemos diseños a tu medida.</p>
+  <main>
+    <div class="hero-scroll" id="inicio">
+      <div class="hero-sticky">
+        <canvas id="ring-canvas" aria-hidden="true"></canvas>
+        <div class="webgl-fallback" hidden>
+          <img src="img/2789860A-092B-4994-8FD2-0C274284C964_e134f337.jpg" alt="Anillo de compromiso The Setting White">
+        </div>
+
+        <section class="hero-stage stage-1 is-on" data-stage="1">
+          <p class="brand-caps">Littium</p>
+          <h1>JOYERÍA<br>ÚNICA</h1>
+          <p class="hero-lead">Fabricamos argollas de matrimonio y anillos de compromiso de forma artesanal. Diamantes GIA y diseños a tu medida.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#compromiso">Ver anillos de compromiso</a>
-            <a class="btn btn-ghost" href="#elyella">Ver argollas</a>
+            <a class="btn btn-solid" href="#coleccion">Comprar</a>
+            <a class="btn btn-line" href="#contacto">Contacto</a>
+          </div>
+        </section>
+
+        <section class="hero-stage stage-2" data-stage="2">
+          <p class="script">hecha para durar</p>
+          <h2>PARA SIEMPRE</h2>
+        </section>
+
+        <section class="hero-stage stage-3" data-stage="3">
+          <p class="script">para cada</p>
+          <h2>EMOCIÓN</h2>
+        </section>
+
+        <div class="customize" data-stage="4" hidden>
+          <p class="customize-label">Personaliza tu anillo</p>
+          <div class="swatches" role="group" aria-label="Elige el metal">
+            <button type="button" class="swatch is-on" data-metal="yellow" aria-label="Oro amarillo" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-metal="rose" aria-label="Oro rosa" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-metal="white" aria-label="Oro blanco" aria-pressed="false"></button>
           </div>
         </div>
-        <figure class="hero-photo">
-          <img src="img/2789860A-092B-4994-8FD2-0C274284C964_e134f337.jpg" alt="Anillo de compromiso The Setting White, oro blanco y diamante">
-          <figcaption>The Setting White · desde $18,500 MXN</figcaption>
-        </figure>
       </div>
-    </section>
+    </div>
 
-    <section class="facts" aria-label="Datos de la casa">
-      <div class="container facts-row">
-        <p><strong>Fabricantes directos</strong> Argollas y anillos elaborados artesanalmente</p>
-        <p><strong>Diamantes GIA</strong> Según la ficha de cada modelo</p>
-        <p><strong>25 años</strong> En joyería para bodas</p>
-        <p><strong>Más de 900 diseños</strong> Argollas, anillos, churumbelas y arras</p>
-      </div>
-    </section>
+    <section class="collection" id="coleccion">
+      <div class="wrap">
+        <p class="brand-caps">Colección</p>
+        <h2 class="section-title">Piezas de Littium</h2>
+        <p class="section-lead">Anillos de compromiso, argollas, churumbelas y arras de nuestro catálogo real. Los precios son los de la tienda al 27 de noviembre de 2026.</p>
 
-    <section class="section" id="colecciones">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Colecciones</p>
-          <h2>Encuentra el estilo de su anillo.</h2>
-          <p class="lead">Argollas, anillos de compromiso, churumbelas y arras, agrupados para que encuentres el tuyo más fácil.</p>
-        </header>
-        <div class="grid tiles">
-          
-    <a class="tile" href="#compromiso">
-      <img src="img/2789860A-092B-4994-8FD2-0C274284C964_e134f337.jpg" alt="Anillos de compromiso" loading="lazy" width="800" height="800">
-      <div class="tile-overlay">
-        <h3>Anillos de compromiso</h3>
-        <p>21 diseños para armar</p>
-      </div>
-    </a>
-    
+        <h3 class="group-title" id="compromiso">Anillos de compromiso</h3>
+        <div class="grid">          <article class="card">
+            <a class="card-link" href="https://littium.com/products/the-setting-white" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/2789860A-092B-4994-8FD2-0C274284C964_e134f337.jpg" alt="The Setting White" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Anillo de compromiso</p>
+                <h3>The Setting White</h3>
+                <p class="price">Desde $18,500 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/queen-rose" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/ED56DFDD-4021-4995-B6F9-62AB1E0C41CF_6264df1e.jpg" alt="Queen Rose" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Anillo de compromiso</p>
+                <h3>Queen Rose</h3>
+                <p class="price">Desde $18,500 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/queen-white" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/FB604D3A-EF6E-4A27-8A69-B9C82B8D6BF1_719d122e.jpg" alt="Queen White" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Anillo de compromiso</p>
+                <h3>Queen White</h3>
+                <p class="price">Desde $18,500 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/twist-white" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/8BC017BF-8AED-4111-8DED-FA34F2E59587_23cef99d.jpg" alt="Twist White" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Anillo de compromiso</p>
+                <h3>Twist White</h3>
+                <p class="price">Desde $18,500 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/love-white" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/0BDB4285-503F-41FC-9730-588D19221579_78e8d3c8.jpg" alt="Love White" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Anillo de compromiso</p>
+                <h3>Love White</h3>
+                <p class="price">Desde $18,500 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/crown-rose" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/E87C78F9-69EB-45D6-A00F-99262078E63B_4dcefc9d.jpg" alt="Crown Rose" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Anillo de compromiso</p>
+                <h3>Crown Rose</h3>
+                <p class="price">Desde $18,500 MXN</p>
+              </div>
+            </a>
+          </article></div>
 
-    <a class="tile" href="#elyella">
-      <img src="img/Screenshot-20191105-194445_a34c1b3f.jpg" alt="Argollas él y ella" loading="lazy" width="800" height="800">
-      <div class="tile-overlay">
-        <h3>Argollas él y ella</h3>
-        <p>110 pares</p>
-      </div>
-    </a>
-    
+        <h3 class="group-title" id="argollas">Argollas</h3>
+        <div class="grid">          <article class="card">
+            <a class="card-link" href="https://littium.com/products/n650" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/FA35758E-A4D1-4BCF-B862-FAB7F1A9A152_0f317bb7.jpg" alt="N650" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Argollas él y ella</p>
+                <h3>N650</h3>
+                <p class="price">Desde $26,300 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/n602" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/46DD3494-4909-425D-897B-6E9DE4BA9D14_d8478b68.jpg" alt="N602" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Argollas él y ella</p>
+                <h3>N602</h3>
+                <p class="price">Desde $23,400 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/n788t" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/0FEF95BA-3A91-4AEC-91D4-3148606A285E_e060e69f.jpg" alt="N788T" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Argollas él y ella</p>
+                <h3>N788T</h3>
+                <p class="price">Desde $18,700 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/argolla-lisa-media-cana-3mm" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/56fe671b-befc-4d68-96c1-c6d1e6afd4a3_370681ef.jpg" alt="Argolla Lisa Media Caña 3 mm" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Argollas clásicas</p>
+                <h3>Argolla Lisa Media Caña 3 mm</h3>
+                <p class="price">Desde $11,100 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/argolla-lisa-media-cana-2mm" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/media2_a8fa785c.jpg" alt="Argolla Lisa Media Caña 2 mm" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Argollas clásicas</p>
+                <h3>Argolla Lisa Media Caña 2 mm</h3>
+                <p class="price">Desde $7,900 MXN</p>
+              </div>
+            </a>
+          </article></div>
 
-    <a class="tile" href="#clasicas">
-      <img src="img/56fe671b-befc-4d68-96c1-c6d1e6afd4a3_370681ef.jpg" alt="Argollas clásicas" loading="lazy" width="800" height="800">
-      <div class="tile-overlay">
-        <h3>Argollas clásicas</h3>
-        <p>14 modelos de oro 14k</p>
-      </div>
-    </a>
-    
+        <h3 class="group-title" id="churumbelas">Churumbelas</h3>
+        <div class="grid">          <article class="card">
+            <a class="card-link" href="https://littium.com/products/lunette" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/024DF39E-59E4-4A54-B261-E650FBE5127A_40d50d2f.jpg" alt="Lunette" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Churumbelas</p>
+                <h3>Lunette</h3>
+                <p class="price">Desde $25,000 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/eternity-2ct" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/2B225B81-1A4D-4A43-BC82-B0D9A2787BFC_32077f57.jpg" alt="Eternity 2ct" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Churumbelas</p>
+                <h3>Eternity 2ct</h3>
+                <p class="price">Desde $74,000 MXN</p>
+              </div>
+            </a>
+          </article>
+          <article class="card">
+            <a class="card-link" href="https://littium.com/products/churumbela-0-70ct" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/40ECE4B6-C566-4554-B657-BA92AADA3E09_9a2a5d14.jpg" alt="Churumbela 0.70ct" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Churumbelas</p>
+                <h3>Churumbela 0.70ct</h3>
+                <p class="price">Desde $45,000 MXN</p>
+              </div>
+            </a>
+          </article></div>
 
-    <a class="tile" href="#titanio">
-      <img src="img/016Ti-3mmHALFeternity_6a750831.jpg" alt="Argollas de titanio" loading="lazy" width="800" height="800">
-      <div class="tile-overlay">
-        <h3>Argollas de titanio</h3>
-        <p>50 modelos</p>
-      </div>
-    </a>
-    
-
-    <a class="tile" href="#tungsteno">
-      <img src="img/7B159C86-3AC0-4F35-B372-3BD2DCB21B78_45c7e229.jpg" alt="Argollas de tungsteno" loading="lazy" width="800" height="800">
-      <div class="tile-overlay">
-        <h3>Argollas de tungsteno</h3>
-        <p>607 modelos</p>
-      </div>
-    </a>
-    
-
-    <a class="tile" href="#churumbelas">
-      <img src="img/C8E2F478-71BF-49B4-8B9E-93301B9BBCF7_89585162.jpg" alt="Churumbelas" loading="lazy" width="800" height="800">
-      <div class="tile-overlay">
-        <h3>Churumbelas</h3>
-        <p>10 diseños con diamante</p>
-      </div>
-    </a>
-    
-
-    <a class="tile" href="#arras">
-      <img src="img/instasize-190711161550_be15b520.jpg" alt="Arras" loading="lazy" width="800" height="800">
-      <div class="tile-overlay">
-        <h3>Arras</h3>
-        <p>4 modelos</p>
-      </div>
-    </a>
-    
-        </div>
-      </div>
-    </section>
-
-    
-    <section class="section" id="compromiso">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">21 modelos</p>
-          <h2>Anillos de compromiso</h2>
-          <p class="lead">Diseños para armar a tu medida: eliges material y tamaño de diamante. Calidad G VS2, según la ficha de cada modelo.</p>
-        </header>
-        <div class="grid products">
-          
-    <article class="card" data-title="The Setting White" data-type="Arma tu anillo" data-price="Desde $18,500 MXN" data-desc="Anillo de compromiso fabricado en nuestros talleres artesanalmente, selecciona el material de tu preferencia y tamaño de diamante. Calidad g vs2" data-img="img/2789860A-092B-4994-8FD2-0C274284C964_e134f337.jpg" data-url="https://littium.com/products/the-setting-white" data-alt="The Setting White">
-      <button class="card-hit" type="button" aria-label="Ver The Setting White">
-        <div class="card-media">
-          <img src="img/2789860A-092B-4994-8FD2-0C274284C964_e134f337.jpg" alt="The Setting White" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arma tu anillo</p>
-          <h3>The Setting White</h3>
-          <p class="price">Desde $18,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Queen Rose" data-type="Arma tu anillo" data-price="Desde $18,500 MXN" data-desc="Anillo de compromiso fabricado en nuestros talleres artesanalmente, selecciona el material de tu preferencia y tamaño de diamante. Calidad g vs2" data-img="img/ED56DFDD-4021-4995-B6F9-62AB1E0C41CF_6264df1e.jpg" data-url="https://littium.com/products/queen-rose" data-alt="Queen Rose">
-      <button class="card-hit" type="button" aria-label="Ver Queen Rose">
-        <div class="card-media">
-          <img src="img/ED56DFDD-4021-4995-B6F9-62AB1E0C41CF_6264df1e.jpg" alt="Queen Rose" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arma tu anillo</p>
-          <h3>Queen Rose</h3>
-          <p class="price">Desde $18,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Queen White" data-type="Arma tu anillo" data-price="Desde $18,500 MXN" data-desc="Anillo de compromiso fabricado en nuestros talleres artesanalmente, selecciona el material de tu preferencia y tamaño de diamante. Calidad g vs2" data-img="img/FB604D3A-EF6E-4A27-8A69-B9C82B8D6BF1_719d122e.jpg" data-url="https://littium.com/products/queen-white" data-alt="Queen White">
-      <button class="card-hit" type="button" aria-label="Ver Queen White">
-        <div class="card-media">
-          <img src="img/FB604D3A-EF6E-4A27-8A69-B9C82B8D6BF1_719d122e.jpg" alt="Queen White" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arma tu anillo</p>
-          <h3>Queen White</h3>
-          <p class="price">Desde $18,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Twist White" data-type="Arma tu anillo" data-price="Desde $18,500 MXN" data-desc="Anillo de compromiso fabricado en nuestros talleres artesanalmente, selecciona el material de tu preferencia y tamaño de diamante. Calidad g vs2" data-img="img/8BC017BF-8AED-4111-8DED-FA34F2E59587_23cef99d.jpg" data-url="https://littium.com/products/twist-white" data-alt="Twist White">
-      <button class="card-hit" type="button" aria-label="Ver Twist White">
-        <div class="card-media">
-          <img src="img/8BC017BF-8AED-4111-8DED-FA34F2E59587_23cef99d.jpg" alt="Twist White" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arma tu anillo</p>
-          <h3>Twist White</h3>
-          <p class="price">Desde $18,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Love White" data-type="Arma tu anillo" data-price="Desde $18,500 MXN" data-desc="Anillo de compromiso fabricado en nuestros talleres artesanalmente, selecciona el material de tu preferencia y tamaño de diamante. Calidad g vs2" data-img="img/0BDB4285-503F-41FC-9730-588D19221579_78e8d3c8.jpg" data-url="https://littium.com/products/love-white" data-alt="Love White">
-      <button class="card-hit" type="button" aria-label="Ver Love White">
-        <div class="card-media">
-          <img src="img/0BDB4285-503F-41FC-9730-588D19221579_78e8d3c8.jpg" alt="Love White" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arma tu anillo</p>
-          <h3>Love White</h3>
-          <p class="price">Desde $18,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Queen Yellow" data-type="Arma tu anillo" data-price="Desde $18,500 MXN" data-desc="Anillo de compromiso fabricado en nuestros talleres artesanalmente, selecciona el material de tu preferencia y tamaño de diamante. Calidad g vs2" data-img="img/E50E56F9-E184-4ABD-8202-C19E2BDC5F45_c3d8d0f0.jpg" data-url="https://littium.com/products/queen-yellow" data-alt="Queen Yellow">
-      <button class="card-hit" type="button" aria-label="Ver Queen Yellow">
-        <div class="card-media">
-          <img src="img/E50E56F9-E184-4ABD-8202-C19E2BDC5F45_c3d8d0f0.jpg" alt="Queen Yellow" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arma tu anillo</p>
-          <h3>Queen Yellow</h3>
-          <p class="price">Desde $18,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Crown Rose" data-type="Arma tu anillo" data-price="Desde $18,500 MXN" data-desc="Anillo de compromiso fabricado en nuestros talleres artesanalmente, selecciona el material de tu preferencia y tamaño de diamante. Calidad g vs2" data-img="img/E87C78F9-69EB-45D6-A00F-99262078E63B_4dcefc9d.jpg" data-url="https://littium.com/products/crown-rose" data-alt="Crown Rose">
-      <button class="card-hit" type="button" aria-label="Ver Crown Rose">
-        <div class="card-media">
-          <img src="img/E87C78F9-69EB-45D6-A00F-99262078E63B_4dcefc9d.jpg" alt="Crown Rose" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arma tu anillo</p>
-          <h3>Crown Rose</h3>
-          <p class="price">Desde $18,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Crown Yellow" data-type="Arma tu anillo" data-price="Desde $18,500 MXN" data-desc="Anillo de compromiso fabricado en nuestros talleres artesanalmente, selecciona el material de tu preferencia y tamaño de diamante. Calidad g vs2" data-img="img/9C660234-03C4-489D-83D2-5DAA78857F5D_e63e9c1e.jpg" data-url="https://littium.com/products/crown-yellow" data-alt="Crown yellow">
-      <button class="card-hit" type="button" aria-label="Ver Crown Yellow">
-        <div class="card-media">
-          <img src="img/9C660234-03C4-489D-83D2-5DAA78857F5D_e63e9c1e.jpg" alt="Crown yellow" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arma tu anillo</p>
-          <h3>Crown Yellow</h3>
-          <p class="price">Desde $18,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-        </div>
-        <p class="section-more">Mostramos 8 de 21 productos de esta colección. <a href="https://littium.com/collections/anillos-de-compromiso-arma-tu-anillo" target="_blank" rel="noopener">Ver todos en la tienda actual</a>.</p>
-      </div>
-    </section>
-    
-
-    <section class="section" id="elyella">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">110 modelos</p>
-          <h2>Argollas él y ella</h2>
-          <p class="lead">Pares de argollas de matrimonio, en distintos metales y anchos.</p>
-        </header>
-        <div class="grid products">
-          
-    <article class="card" data-title="Black&amp;Pink" data-type="Argollas El y Ella" data-price="Desde $5,000 MXN" data-desc="Argollas elaborada en Carburo de tungsteno .Cuenta con el novedoso Sistema Comfort Fit que proporciona una mayor comodidad en el dedo.Tiene incluido ya en el precio practico estuche para guardar las argollas.Si requiere otra informaciÃ³n solicitarla a ventas@argollas.com" data-img="img/Screenshot-20191105-194445_a34c1b3f.jpg" data-url="https://littium.com/products/black-pink" data-alt="Black&amp;Pink">
-      <button class="card-hit" type="button" aria-label="Ver Black&amp;Pink">
-        <div class="card-media">
-          <img src="img/Screenshot-20191105-194445_a34c1b3f.jpg" alt="Black&amp;Pink" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas El y Ella</p>
-          <h3>Black&amp;Pink</h3>
-          <p class="price">Desde $5,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="N602" data-type="Argollas El y Ella" data-price="Desde $23,400 MXN" data-desc="Argollas elaborada en Oro de 14 kt, realizada en Oro blanco todo liso con bordes redondeados. La argolla de ella tiene zirconia, aunque puede cambiarse por diamantes.El ancho de las argollas es de 5mm la de él y 3mm la de ella.El peso entre ambas argollas es de 8.5 gramos.Cuenta con el novedoso Sistema Comfort Fit que proporciona una mayor comodidad en el dedo.Tiene incluido ya en el precio practico estuche para guardar las argollas.Se realiza, sin coste alguno, grabado con punta de diamante, para poder tener siempre presente esa fecha tan especial.Si requiere otra información solicitarla a ventas@argollas.com" data-img="img/46DD3494-4909-425D-897B-6E9DE4BA9D14_d8478b68.jpg" data-url="https://littium.com/products/n602" data-alt="N602">
-      <button class="card-hit" type="button" aria-label="Ver N602">
-        <div class="card-media">
-          <img src="img/46DD3494-4909-425D-897B-6E9DE4BA9D14_d8478b68.jpg" alt="N602" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas El y Ella</p>
-          <h3>N602</h3>
-          <p class="price">Desde $23,400 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="N788T" data-type="Argollas El y Ella" data-price="Desde $18,700 MXN" data-desc="Argollas elaborada en Oro de 14kt la de dama con diamantes negros 4mm y El carburo de tungsteno 6mmCuenta con el novedoso Sistema Comfort Fit que proporciona una mayor comodidad en el dedo.Tiene incluido ya en el precio practico estuche para guardar las argollas.Si requiere otra informacion solicitarla a ventas@argollas.com" data-img="img/0FEF95BA-3A91-4AEC-91D4-3148606A285E_e060e69f.jpg" data-url="https://littium.com/products/n788t" data-alt="N788T">
-      <button class="card-hit" type="button" aria-label="Ver N788T">
-        <div class="card-media">
-          <img src="img/0FEF95BA-3A91-4AEC-91D4-3148606A285E_e060e69f.jpg" alt="N788T" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas El y Ella</p>
-          <h3>N788T</h3>
-          <p class="price">Desde $18,700 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="N650" data-type="Argollas El y Ella" data-price="Desde $26,300 MXN" data-desc="El ancho de las argollas es de 4mm la de él y 4mm la de ella.Cuenta con el novedoso Sistema Comfort Fit que proporciona una mayor comodidad en el dedo.Tiene incluido ya en el precio practico estuche para guardar las argollas.Se realiza, sin coste alguno, grabado con punta de diamante, para poder tener siempre presente esa fecha tan especial.Si requiere otra información solicitarla a ventas@argollas.com" data-img="img/FA35758E-A4D1-4BCF-B862-FAB7F1A9A152_0f317bb7.jpg" data-url="https://littium.com/products/n650" data-alt="N650">
-      <button class="card-hit" type="button" aria-label="Ver N650">
-        <div class="card-media">
-          <img src="img/FA35758E-A4D1-4BCF-B862-FAB7F1A9A152_0f317bb7.jpg" alt="N650" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas El y Ella</p>
-          <h3>N650</h3>
-          <p class="price">Desde $26,300 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="N726T" data-type="Argollas El y Ella" data-price="Desde $15,200 MXN" data-desc="Argolla de Ella oro de 14kt 4mm de ancho Argolla El carburo de tungstenoCuenta con el novedoso Sistema Comfort Fit que proporciona una mayor comodidad en el dedo.Tiene incluido ya en el precio practico estuche para guardar las argollas.Si requiere otra información solicitarla a ventas@argollas.com" data-img="img/8C01550F-F819-4A13-A9FF-6F03F7ACF689_6c1f0222.jpg" data-url="https://littium.com/products/n726t" data-alt="N726T">
-      <button class="card-hit" type="button" aria-label="Ver N726T">
-        <div class="card-media">
-          <img src="img/8C01550F-F819-4A13-A9FF-6F03F7ACF689_6c1f0222.jpg" alt="N726T" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas El y Ella</p>
-          <h3>N726T</h3>
-          <p class="price">Desde $15,200 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Pink" data-type="Argollas El y Ella" data-price="Desde $13,600 MXN" data-desc="Argollas elaborada en Oro Rosa de 14. La argolla de ella tiene zirconia, aunque puede cambiarse por diamantes.La Argolla de él es de Carburo de tungsteno. El ancho de las argollas es de 8mm la de él y 3mm la de ella.Cuenta con el novedoso Sistema Comfort Fit que proporciona una mayor comodidad en el dedo.Tiene incluido ya en el precio practico estuche para guardar las argollas.Si requiere otra información solicitarla a ventas@argollas.com" data-img="img/A3524D69-1A03-4357-8AA1-333A0CB95EAD_73723ae9.jpg" data-url="https://littium.com/products/pink" data-alt="Pink">
-      <button class="card-hit" type="button" aria-label="Ver Pink">
-        <div class="card-media">
-          <img src="img/A3524D69-1A03-4357-8AA1-333A0CB95EAD_73723ae9.jpg" alt="Pink" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas El y Ella</p>
-          <h3>Pink</h3>
-          <p class="price">Desde $13,600 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Arghu" data-type="Argollas El y Ella" data-price="Desde $32,600 MXN" data-desc="Elegantes argollas elaboradas en oro de 14k toda lisa personalizadas con tus huellas digitales en forma de corazòn. El ancho de las argollas es de 6mm para caballero y 4mm para dama. El peso aproximado por el par de argollas es 10g.Cuentan con un novedoso sistema CONFORT FIT que brinda mayor comodidad en el dedo. Van personalizadas con sus huellas dactilares." data-img="img/IMG-20190819-WA0054_edb00683.jpg" data-url="https://littium.com/products/argollas-huella-digtal-arghu" data-alt="ARGHU">
-      <button class="card-hit" type="button" aria-label="Ver Arghu">
-        <div class="card-media">
-          <img src="img/IMG-20190819-WA0054_edb00683.jpg" alt="ARGHU" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas El y Ella</p>
-          <h3>Arghu</h3>
-          <p class="price">Desde $32,600 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="N077" data-type="Argollas El y Ella" data-price="Desde $32,600 MXN" data-desc="Argollas que han sido elaboradas en Oro de 14 kt, realizada en Oro amarillo todo liso en la parte central hace una forma que entre las dos argollas forman juntandolos un corazon. La argolla de ella lleva zirconias, pero que puede ser cambiado por diamantes si se desea.El ancho de las argollas es de 6mm la de él, y 4mm la de ella.Las dos argollas tienen un peso de 10 gramos en total.Cuenta con el Sistema Comfort Fit que proporciona mayor comodidad en el dedo.Incluye en el precio, estuche para poder guardar las argollas de manera segura.Realizamos, sin coste alguno, grabado con punta de diamante para que podais recordar siempre esa fecha tan especial de vuestro enlace.Si requiere otra informaciÃ³n solicitarla a ventas@argollas.com" data-img="img/N077_63746919.jpg" data-url="https://littium.com/products/argollas-de-matrimonio-en-oro-amarillo-n077" data-alt="N077">
-      <button class="card-hit" type="button" aria-label="Ver N077">
-        <div class="card-media">
-          <img src="img/N077_63746919.jpg" alt="N077" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas El y Ella</p>
-          <h3>N077</h3>
-          <p class="price">Desde $32,600 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-        </div>
-        <p class="section-more">Mostramos 8 de 110 productos de esta colección. <a href="https://littium.com/collections/argollas-el-y-ella" target="_blank" rel="noopener">Ver todos en la tienda actual</a>.</p>
-      </div>
-    </section>
-    
-
-    <section class="section" id="clasicas">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">14 modelos</p>
-          <h2>Argollas clásicas de oro</h2>
-          <p class="lead">Argollas lisas en oro de 14k, perfil media caña o flat, con sistema Comfort Fit.</p>
-        </header>
-        <div class="grid products">
-          
-    <article class="card" data-title="Argolla Lisa Media Caña 3 mm" data-type="Argollas lisas" data-price="Desde $11,100 MXN" data-desc="Preciosas y elegantes argollas elaboradas en oro de 14k, diseño tipo aro y con bordes redondeados, con un peso aproximado de 4.0g y 4mm ancho. Cuentan con un novedoso sistema Comfort Fit Fit que brinda mayor comodidad en el dedo. El precio es por pieza." data-img="img/56fe671b-befc-4d68-96c1-c6d1e6afd4a3_370681ef.jpg" data-url="https://littium.com/products/argolla-lisa-media-cana-3mm" data-alt="ARGOLLA LISA MEDIA CAÑA 3MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla Lisa Media Caña 3 mm">
-        <div class="card-media">
-          <img src="img/56fe671b-befc-4d68-96c1-c6d1e6afd4a3_370681ef.jpg" alt="ARGOLLA LISA MEDIA CAÑA 3MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas lisas</p>
-          <h3>Argolla Lisa Media Caña 3 mm</h3>
-          <p class="price">Desde $11,100 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla Lisa Media Caña 5 mm" data-type="Argollas lisas" data-price="Desde $15,850 MXN" data-desc="Preciosas y elegantes argollas elaboradas en oro de 14k, diseño tipoaro y con bordes redondeados, con un peso aproximado de 5.0g y 5mm ancho. Cuentan con un novedoso sistema Comfort Fit que brinda mayor comodidad en el dedo. El precio es por pieza." data-img="img/media5_46c7c6f5.jpg" data-url="https://littium.com/products/argolla-lisa-media-cana-5mm" data-alt="ARGOLLA LISA MEDIA CAÑA 5MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla Lisa Media Caña 5 mm">
-        <div class="card-media">
-          <img src="img/media5_46c7c6f5.jpg" alt="ARGOLLA LISA MEDIA CAÑA 5MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas lisas</p>
-          <h3>Argolla Lisa Media Caña 5 mm</h3>
-          <p class="price">Desde $15,850 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla Lisa Media Caña 4 mm" data-type="Argollas lisas" data-price="Desde $12,700 MXN" data-desc="Preciosas y elegantes argollas elaboradas en oro de 14k, diseño tipo aro y con bordes redondeados, con un peso aproximado de 4.0g y 4mm ancho. Cuentan con un novedoso sistema Comfort Fit Fit que brinda mayor comodidad en el dedo. El precio es por pieza." data-img="img/media4_4d694f63.jpg" data-url="https://littium.com/products/argolla-lisa-media-cana-4mm" data-alt="ARGOLLA LISA MEDIA CAÑA 4MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla Lisa Media Caña 4 mm">
-        <div class="card-media">
-          <img src="img/media4_4d694f63.jpg" alt="ARGOLLA LISA MEDIA CAÑA 4MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas lisas</p>
-          <h3>Argolla Lisa Media Caña 4 mm</h3>
-          <p class="price">Desde $12,700 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla Lisa Media Caña 2 mm" data-type="Argollas lisas" data-price="Desde $7,900 MXN" data-desc="Preciosas y elegantes argollas elaboradas en oro de 14k, diseño tipo aro y con bordes redondeados, con un peso aproximado de 2.5g y 2mm de ancho. Cuentan con un novedoso sistema Comfort Fit Fit que brinda mayor comodidad en el dedo. El precio es por pieza." data-img="img/media2_a8fa785c.jpg" data-url="https://littium.com/products/argolla-lisa-media-cana-2mm" data-alt="ARGOLLA LISA MEDIA CAÑA 2MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla Lisa Media Caña 2 mm">
-        <div class="card-media">
-          <img src="img/media2_a8fa785c.jpg" alt="ARGOLLA LISA MEDIA CAÑA 2MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas lisas</p>
-          <h3>Argolla Lisa Media Caña 2 mm</h3>
-          <p class="price">Desde $7,900 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla Lisa Flat 4 mm" data-type="Argollas lisas" data-price="Desde $12,700 MXN" data-desc="Preciosas argollas en oro de 14k diseño con lineas y bordes rectos, con un peso aproximado de 4.0g y 4mm de ancho. Cuentan con el novedoso sistema Comfort Fit que brinda mayor comodidad en el dedo. El precio es por pieza." data-img="img/4mmflat_5e85a40c.jpg" data-url="https://littium.com/products/argolla-lisa-flat-4mm" data-alt="ARGOLLA LISA FLAT 4MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla Lisa Flat 4 mm">
-        <div class="card-media">
-          <img src="img/4mmflat_5e85a40c.jpg" alt="ARGOLLA LISA FLAT 4MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas lisas</p>
-          <h3>Argolla Lisa Flat 4 mm</h3>
-          <p class="price">Desde $12,700 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla Lisa Flat 6 mm" data-type="Argollas lisas" data-price="Desde $19,000 MXN" data-desc="Preciosas argollas en oro de 14k diseño con lineas y bordes rectos, con un peso aproximado de 6g y 6mm de ancho. Cuentan con el novedoso sistema Comfort Fit que brinda mayor comodidad en el dedo. El precio es por pieza." data-img="img/276b61c7-ab52-48bd-8267-95a92b444734_e2bbf0ee.jpg" data-url="https://littium.com/products/argolla-lisa-flat-6mm" data-alt="ARGOLLA LISA FLAT 6MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla Lisa Flat 6 mm">
-        <div class="card-media">
-          <img src="img/276b61c7-ab52-48bd-8267-95a92b444734_e2bbf0ee.jpg" alt="ARGOLLA LISA FLAT 6MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas lisas</p>
-          <h3>Argolla Lisa Flat 6 mm</h3>
-          <p class="price">Desde $19,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla Lisa Media Caña 6 mm" data-type="Argollas lisas" data-price="Desde $19,000 MXN" data-desc="Preciosas y elegantes argollas elaboradas en oro de 14k, diseño tipo aro y con bordes redondeados, con un peso aproximado de 6g y 6mm de ancho. Cuentan con un novedoso sistema Comfort Fit que brinda mayor comodidad en el dedo. El precio es por pieza." data-img="img/media6_74b1148c.jpg" data-url="https://littium.com/products/argolla-lisa-media-cana-mm" data-alt="ARGOLLA LISA MEDIA CAÑA 6MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla Lisa Media Caña 6 mm">
-        <div class="card-media">
-          <img src="img/media6_74b1148c.jpg" alt="ARGOLLA LISA MEDIA CAÑA 6MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas lisas</p>
-          <h3>Argolla Lisa Media Caña 6 mm</h3>
-          <p class="price">Desde $19,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla Lisa Flat 5 mm" data-type="Argollas lisas" data-price="Desde $15,850 MXN" data-desc="Preciosas argollas en oro de 14k diseño con lineas y bordes rectos, con un peso aproximado de 5.0g y 5mm de ancho. Cuentan con el novedoso sistema Comfort Fit que brinda mayor comodidad en el dedo. El precio es por pieza." data-img="img/5mmfl_bf51de32.jpg" data-url="https://littium.com/products/argolla-lisa-flat-5mm" data-alt="ARGOLLA LISA FLAT 5MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla Lisa Flat 5 mm">
-        <div class="card-media">
-          <img src="img/5mmfl_bf51de32.jpg" alt="ARGOLLA LISA FLAT 5MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argollas lisas</p>
-          <h3>Argolla Lisa Flat 5 mm</h3>
-          <p class="price">Desde $15,850 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-        </div>
-        <p class="section-more">Mostramos 8 de 14 productos de esta colección. <a href="https://littium.com/collections/argollas-clasicas" target="_blank" rel="noopener">Ver todos en la tienda actual</a>.</p>
-      </div>
-    </section>
-    
-
-    <section class="section" id="titanio">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">50 modelos</p>
-          <h2>Argollas de titanio</h2>
-          <p class="lead">Ligeras y resistentes, con anchos desde 2 mm.</p>
-        </header>
-        <div class="grid products">
-          
-    <article class="card" data-title="016Ti-3 mm" data-type="Argolla de titanio" data-price="Desde $2,500 MXN" data-desc="Argolla elaborada en titanium super ligera con cristales en el centro Ancho 3mm" data-img="img/016Ti-3mmHALFeternity_6a750831.jpg" data-url="https://littium.com/products/016ti-3mm" data-alt="016TI-3MM">
-      <button class="card-hit" type="button" aria-label="Ver 016Ti-3 mm">
-        <div class="card-media">
-          <img src="img/016Ti-3mmHALFeternity_6a750831.jpg" alt="016TI-3MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de titanio</p>
-          <h3>016Ti-3 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="ARGOLLA DE TITANIO 566 Ti - 8 mm" data-type="Argolla de titanio" data-price="Desde $2,500 MXN" data-desc="El titanio es un metal expresivo, ligero y resistente, es un moderno material usado en artículos de alta tecnología. Los anillos y las alianzas de boda de titanio, por las propiedades fÃ­sicas de este material, sorprenden a todo el mundo por su ligereza y su sofisticada y elegante luminosidad. Debido a una falta total de nÃ­quel, al carÃ¡cter antialÃ©rgico de sus componentes asÃ­ como el impecable acabado. Unas alianzas de titanio expresan el deseo de una intensa y duradera relaciÃ³n. El precio es por unidad." data-img="img/566Ti-8mm_874b104c.jpg" data-url="https://littium.com/products/argolla-de-titanio-566-ti-8mm" data-alt="ARGOLLA DE TITANIO 566 Ti - 8MM">
-      <button class="card-hit" type="button" aria-label="Ver ARGOLLA DE TITANIO 566 Ti - 8 mm">
-        <div class="card-media">
-          <img src="img/566Ti-8mm_874b104c.jpg" alt="ARGOLLA DE TITANIO 566 Ti - 8MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de titanio</p>
-          <h3>ARGOLLA DE TITANIO 566 Ti - 8 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="035Ti-6 mm" data-type="Argolla de titanio" data-price="Desde $2,500 MXN" data-desc="Argolla elaborada en titanium super ligera con 2 tiras de cristales en el centro Ancho 6mm" data-img="img/035Ti-6mmeternity_36886eca.jpg" data-url="https://littium.com/products/035ti-6mm" data-alt="035TI-6MM">
-      <button class="card-hit" type="button" aria-label="Ver 035Ti-6 mm">
-        <div class="card-media">
-          <img src="img/035Ti-6mmeternity_36886eca.jpg" alt="035TI-6MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de titanio</p>
-          <h3>035Ti-6 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="070Ti-3 mm" data-type="Argolla de titanio" data-price="Desde $2,500 MXN" data-desc="Argolla elaborada en titanium super ligera con cristales en el centro Ancho 3mm" data-img="img/070Ti-3mmeternity_38102c4b.jpg" data-url="https://littium.com/products/070ti-3mm" data-alt="070TI-3MM">
-      <button class="card-hit" type="button" aria-label="Ver 070Ti-3 mm">
-        <div class="card-media">
-          <img src="img/070Ti-3mmeternity_38102c4b.jpg" alt="070TI-3MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de titanio</p>
-          <h3>070Ti-3 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="072Ti-3 mm" data-type="Argolla de titanio" data-price="Desde $2,500 MXN" data-desc="Argolla elaborada en titanium super ligera con cristales en el centro Ancho 3mm" data-img="img/072Ti-3mmeternity_8a698068.jpg" data-url="https://littium.com/products/072ti-3mm" data-alt="072TI-3MM">
-      <button class="card-hit" type="button" aria-label="Ver 072Ti-3 mm">
-        <div class="card-media">
-          <img src="img/072Ti-3mmeternity_8a698068.jpg" alt="072TI-3MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de titanio</p>
-          <h3>072Ti-3 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="017Ti-3 mm" data-type="Argolla de titanio" data-price="Desde $2,500 MXN" data-desc="Argolla elaborada en titanium super ligera con cristales en el centro Ancho 3mm" data-img="img/017Ti-3mmHALFeternity_86a49351.jpg" data-url="https://littium.com/products/017ti-3mm" data-alt="017TI-3MM">
-      <button class="card-hit" type="button" aria-label="Ver 017Ti-3 mm">
-        <div class="card-media">
-          <img src="img/017Ti-3mmHALFeternity_86a49351.jpg" alt="017TI-3MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de titanio</p>
-          <h3>017Ti-3 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="103Ti-2 mm" data-type="Argolla de titanio" data-price="Desde $2,500 MXN" data-desc="Argolla elaborada en titanium super ligera con cristales en el centro Ancho 2mm" data-img="img/103Ti-2mmeternity_78fec427.jpg" data-url="https://littium.com/products/103ti-2mm" data-alt="103TI-2MM">
-      <button class="card-hit" type="button" aria-label="Ver 103Ti-2 mm">
-        <div class="card-media">
-          <img src="img/103Ti-2mmeternity_78fec427.jpg" alt="103TI-2MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de titanio</p>
-          <h3>103Ti-2 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="592Ti - 7 mm" data-type="Argolla de titanio" data-price="Desde $2,500 MXN" data-desc="El titanio es un metal expresivo, ligero y resistente, es un moderno material usado en artí­culos de alta tecnología. Los anillos y las alianzas de boda de titanio, por las propiedades fí­sicas de este material, sorprenden a todo el mundo por su ligereza y su sofisticada y elegante luminosidad. Debido a una falta total de ni­quel, al caráter antialérgico de sus componentes así como el impecable acabado. Unas alianzas de titanio expresan el deseo de una intensa y duradera relación. El precio es por unidad." data-img="img/592Ti-7mmblackczdoublerow_91b38efc.jpg" data-url="https://littium.com/products/592ti-7mm" data-alt="592Ti - 7MM">
-      <button class="card-hit" type="button" aria-label="Ver 592Ti - 7 mm">
-        <div class="card-media">
-          <img src="img/592Ti-7mmblackczdoublerow_91b38efc.jpg" alt="592Ti - 7MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de titanio</p>
-          <h3>592Ti - 7 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-        </div>
-        <p class="section-more">Mostramos 8 de 50 productos de esta colección. <a href="https://littium.com/collections/argollas-de-titanio" target="_blank" rel="noopener">Ver todos en la tienda actual</a>.</p>
-      </div>
-    </section>
-    
-
-    <section class="section" id="tungsteno">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">607 modelos</p>
-          <h2>Argollas de tungsteno</h2>
-          <p class="lead">El catálogo más amplio de la tienda: 607 modelos activos en esta colección.</p>
-        </header>
-        <div class="grid products">
-          
-    <article class="card" data-title="Argolla de Tungsteno 837Tr-8 mm" data-type="Argolla de tungsteno" data-price="Desde $2,500 MXN" data-desc="El Tungsteno es el metal mas resistente de la Tierra, con 9 Mohs de dureza, es el segundo mas duro después del diamante. Es el único material que puede ser pulido una sola vez en la vida, se hace una vez y dura toda la vida, jamás va a perder su brillo y además no se raya nunca. Esta realizado con los más altos estándares de calidad, esta libre de cobalto, no está magnetizado y lo mejor de todo que es hipoalergénico. Es un material que esta siendo muy utilizado en la industria aeroespacial, blindajes, y moldes industriales. Es la argolla mas durable y solida, es por ello que no podemos realizar modificaciones ni ajustes en la argolla. El precio es por unidad." data-img="img/7B159C86-3AC0-4F35-B372-3BD2DCB21B78_45c7e229.jpg" data-url="https://littium.com/products/argolla-de-tungsteno-837tr-8mm" data-alt="ARGOLLA DE TUNGSTENO 837TR-8MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla de Tungsteno 837Tr-8 mm">
-        <div class="card-media">
-          <img src="img/7B159C86-3AC0-4F35-B372-3BD2DCB21B78_45c7e229.jpg" alt="ARGOLLA DE TUNGSTENO 837TR-8MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de tungsteno</p>
-          <h3>Argolla de Tungsteno 837Tr-8 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla de Tungsteno 670Tr-8 mm" data-type="Argolla de tungsteno" data-price="Desde $2,500 MXN" data-desc="El Tungsteno es el metal mas resistente de la Tierra, con 9 Mohs de dureza, es el segundo mas duro después del diamante. Es el único material que puede ser pulido una sola vez en la vida, se hace una vez y dura toda la vida, jamá va a perder su brillo y ademá no se raya nunca. Esta realizado con los má altos estándares de calidad, esta libre de cobalto, no está magnetizado y lo mejor de todo que es hipoalergénico. Es un material que esta siendo muy utilizado en la industria aeroespacial, blindajes, y moldes industriales. Es la argolla mas durable y solida, es por ello que no podemos realizar modificaciones ni ajustes en la argolla. El precio es por unidad." data-img="img/670_TR_-_8mm_ec4ba418.jpg" data-url="https://littium.com/products/argolla-de-tungsteno-670tr-8mm" data-alt="ARGOLLA DE TUNGSTENO 670TR-8MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla de Tungsteno 670Tr-8 mm">
-        <div class="card-media">
-          <img src="img/670_TR_-_8mm_ec4ba418.jpg" alt="ARGOLLA DE TUNGSTENO 670TR-8MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de tungsteno</p>
-          <h3>Argolla de Tungsteno 670Tr-8 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="864Tr-8 mm" data-type="Argolla de tungsteno" data-price="Desde $2,500 MXN" data-desc="El Tungsteno es el metal mas resistente de la Tierra, con 9 Mohs de dureza, es el segundo mas duro después del diamante. Es el único material que puede ser pulido una sola vez en la vida, se hace una vez y dura toda la vida, jamá va a perder su brillo y ademá no se raya nunca. Esta realizado con los má altos estándares de calidad, esta libre de cobalto, no está magnetizado y lo mejor de todo que es hipoalergénico. Es un material que esta siendo muy utilizado en la industria aeroespacial, blindajes, y moldes industriales. Es la argolla mas durable y solida, es por ello que no podemos realizar modificaciones ni ajustes en la argolla. El precio es por unidad." data-img="img/D7FFCD56-6D5C-465C-AE90-73F2C9B1302F_769f2f58.jpg" data-url="https://littium.com/products/864tr-8mm" data-alt="864TR-8MM">
-      <button class="card-hit" type="button" aria-label="Ver 864Tr-8 mm">
-        <div class="card-media">
-          <img src="img/D7FFCD56-6D5C-465C-AE90-73F2C9B1302F_769f2f58.jpg" alt="864TR-8MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de tungsteno</p>
-          <h3>864Tr-8 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla de Tungsteno 740Tr-8 mm" data-type="Argolla de tungsteno" data-price="Desde $2,500 MXN" data-desc="El Tungsteno es el metal mas resistente de la Tierra, con 9 Mohs de dureza, es el segundo mas duro después del diamante. Es el único material que puede ser pulido una sola vez en la vida, se hace una vez y dura toda la vida, jamá va a perder su brillo y ademá no se raya nunca. Esta realizado con los má altos estándares de calidad, esta libre de cobalto, no está magnetizado y lo mejor de todo que es hipoalergénico. Es un material que esta siendo muy utilizado en la industria aeroespacial, blindajes, y moldes industriales. Es la argolla mas durable y solida, es por ello que no podemos realizar modificaciones ni ajustes en la argolla. El precio es por unidad." data-img="img/740_TR_-_8mm_eef45d16.jpg" data-url="https://littium.com/products/argolla-de-tungsteno-740tr-8mm" data-alt="ARGOLLA DE TUNGSTENO 740TR-8MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla de Tungsteno 740Tr-8 mm">
-        <div class="card-media">
-          <img src="img/740_TR_-_8mm_eef45d16.jpg" alt="ARGOLLA DE TUNGSTENO 740TR-8MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de tungsteno</p>
-          <h3>Argolla de Tungsteno 740Tr-8 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla de Tungsteno 792Tr-4 mm" data-type="Argolla de tungsteno" data-price="Desde $2,500 MXN" data-desc="El Tungsteno es el metal mas resistente de la Tierra, con 9 Mohs de dureza, es el segundo mas duro después del diamante. Es el único material que puede ser pulido una sola vez en la vida, se hace una vez y dura toda la vida, jamá va a perder su brillo y ademá no se raya nunca. Esta realizado con los má altos estándares de calidad, esta libre de cobalto, no está magnetizado y lo mejor de todo que es hipoalergénico. Es un material que esta siendo muy utilizado en la industria aeroespacial, blindajes, y moldes industriales. Es la argolla mas durable y solida, es por ello que no podemos realizar modificaciones ni ajustes en la argolla. El precio es por unidad." data-img="img/792_TR_-_4mm_3b7039f3.jpg" data-url="https://littium.com/products/argolla-de-tungsteno-792tr-4mm" data-alt="ARGOLLA DE TUNGSTENO 792TR-4MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla de Tungsteno 792Tr-4 mm">
-        <div class="card-media">
-          <img src="img/792_TR_-_4mm_3b7039f3.jpg" alt="ARGOLLA DE TUNGSTENO 792TR-4MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de tungsteno</p>
-          <h3>Argolla de Tungsteno 792Tr-4 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla de Tungsteno 782Tr-6 mm" data-type="Argolla de tungsteno" data-price="Desde $2,500 MXN" data-desc="El Tungsteno es el metal mas resistente de la Tierra, con 9 Mohs de dureza, es el segundo mas duro después del diamante. Es el único material que puede ser pulido una sola vez en la vida, se hace una vez y dura toda la vida, jamá va a perder su brillo y ademá no se raya nunca. Esta realizado con los má altos estándares de calidad, esta libre de cobalto, no está magnetizado y lo mejor de todo que es hipoalergénico. Es un material que esta siendo muy utilizado en la industria aeroespacial, blindajes, y moldes industriales. Es la argolla mas durable y solida, es por ello que no podemos realizar modificaciones ni ajustes en la argolla. El precio es por unidad." data-img="img/782_TR_-_6mm_1b63d9a0.jpg" data-url="https://littium.com/products/argolla-de-tungsteno-782tr-6mm" data-alt="ARGOLLA DE TUNGSTENO 782TR-6MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla de Tungsteno 782Tr-6 mm">
-        <div class="card-media">
-          <img src="img/782_TR_-_6mm_1b63d9a0.jpg" alt="ARGOLLA DE TUNGSTENO 782TR-6MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de tungsteno</p>
-          <h3>Argolla de Tungsteno 782Tr-6 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla de Tungsteno 168Tr-6 mm" data-type="Argolla de tungsteno" data-price="Desde $2,500 MXN" data-desc="El Tungsteno es el metal mas resistente de la Tierra, con 9 Mohs de dureza, es el segundo mas duro después del diamante. Es el único material que puede ser pulido una sola vez en la vida, se hace una vez y dura toda la vida, jamá va a perder su brillo y ademá no se raya nunca. Esta realizado con los má altos estándares de calidad, esta libre de cobalto, no está magnetizado y lo mejor de todo que es hipoalergénico. Es un material que esta siendo muy utilizado en la industria aeroespacial, blindajes, y moldes industriales. Es la argolla mas durable y solida, es por ello que no podemos realizar modificaciones ni ajustes en la argolla. El precio es por unidad." data-img="img/168_TR_-_6mm_445125d5.jpg" data-url="https://littium.com/products/argolla-de-tungsteno-168tr-6mm" data-alt="ARGOLLA DE TUNGSTENO 168TR-6MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla de Tungsteno 168Tr-6 mm">
-        <div class="card-media">
-          <img src="img/168_TR_-_6mm_445125d5.jpg" alt="ARGOLLA DE TUNGSTENO 168TR-6MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de tungsteno</p>
-          <h3>Argolla de Tungsteno 168Tr-6 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Argolla de Tungsteno 822Tr-8 mm" data-type="Argolla de tungsteno" data-price="Desde $2,500 MXN" data-desc="El Tungsteno es el metal mas resistente de la Tierra, con 9 Mohs de dureza, es el segundo mas duro después del diamante. Es el único material que puede ser pulido una sola vez en la vida, se hace una vez y dura toda la vida, jamá va a perder su brillo y ademá no se raya nunca. Esta realizado con los má altos estándares de calidad, esta libre de cobalto, no está magnetizado y lo mejor de todo que es hipoalergénico. Es un material que esta siendo muy utilizado en la industria aeroespacial, blindajes, y moldes industriales. Es la argolla mas durable y solida, es por ello que no podemos realizar modificaciones ni ajustes en la argolla. El precio es por unidad." data-img="img/822_TR_-_8mm_8977ea78.jpg" data-url="https://littium.com/products/argolla-de-tungsteno-822tr-8mm" data-alt="ARGOLLA DE TUNGSTENO 822TR-8MM">
-      <button class="card-hit" type="button" aria-label="Ver Argolla de Tungsteno 822Tr-8 mm">
-        <div class="card-media">
-          <img src="img/822_TR_-_8mm_8977ea78.jpg" alt="ARGOLLA DE TUNGSTENO 822TR-8MM" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Argolla de tungsteno</p>
-          <h3>Argolla de Tungsteno 822Tr-8 mm</h3>
-          <p class="price">Desde $2,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-        </div>
-        <p class="section-more">Mostramos 8 de 607 productos de esta colección. <a href="https://littium.com/collections/argollas-de-tungsteno" target="_blank" rel="noopener">Ver todos en la tienda actual</a>.</p>
-      </div>
-    </section>
-    
-
-    <section class="section" id="churumbelas">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">10 modelos</p>
-          <h2>Churumbelas de diamante</h2>
-          <p class="lead">Anillos tipo churumbela en oro de 14k, con diamante natural calidad G VS2, según cada ficha.</p>
-        </header>
-        <div class="grid products">
-          
-    <article class="card" data-title="Churumbela 3.0ct" data-type="churumbelas" data-price="Desde $96,000 MXN" data-desc="Hermosa Churumbela de Oro de 14kt , cuenta con 3.0 ct de diamante natural calidad g vs2. Se fabrica en cualquier medida. Disponible también en oro rosa o amarillo Cotiza también en oro de 18k o platinum ventas@argollas.com" data-img="img/C8E2F478-71BF-49B4-8B9E-93301B9BBCF7_89585162.jpg" data-url="https://littium.com/products/churumbela-3-0ct" data-alt="Churumbela 3.0ct">
-      <button class="card-hit" type="button" aria-label="Ver Churumbela 3.0ct">
-        <div class="card-media">
-          <img src="img/C8E2F478-71BF-49B4-8B9E-93301B9BBCF7_89585162.jpg" alt="Churumbela 3.0ct" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">churumbelas</p>
-          <h3>Churumbela 3.0ct</h3>
-          <p class="price">Desde $96,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Media Curumbela 0.10ct" data-type="churumbelas" data-price="Desde $18,000 MXN" data-desc="Hermosa Churumbela de Oro de 14kt , cuenta con 0.10 ct de diamante natural calidad g vs2. Se fabrica en cualquier medida. Disponible también en oro rosa o amarillo Cotiza también en oro de 18k o platinum ventas@argollas.com" data-img="img/ECCDDA7A-BBA0-44C8-93FD-EB79964F9718_ce568c36.jpg" data-url="https://littium.com/products/media-curumbela-0-10ct" data-alt="Media Curumbela 0.10ct">
-      <button class="card-hit" type="button" aria-label="Ver Media Curumbela 0.10ct">
-        <div class="card-media">
-          <img src="img/ECCDDA7A-BBA0-44C8-93FD-EB79964F9718_ce568c36.jpg" alt="Media Curumbela 0.10ct" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">churumbelas</p>
-          <h3>Media Curumbela 0.10ct</h3>
-          <p class="price">Desde $18,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Eternity 2ct" data-type="churumbelas" data-price="Desde $74,000 MXN" data-desc="Hermosa Churumbela de Oro de 14kt , cuenta con 2.0 ct de diamante natural calidad g vs2. Se fabrica en cualquier medida. Disponible también en oro rosa o amarillo Cotiza también en oro de 18k o platinum ventas@argollas.com" data-img="img/2B225B81-1A4D-4A43-BC82-B0D9A2787BFC_32077f57.jpg" data-url="https://littium.com/products/eternity-2ct" data-alt="Eternity 2ct">
-      <button class="card-hit" type="button" aria-label="Ver Eternity 2ct">
-        <div class="card-media">
-          <img src="img/2B225B81-1A4D-4A43-BC82-B0D9A2787BFC_32077f57.jpg" alt="Eternity 2ct" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">churumbelas</p>
-          <h3>Eternity 2ct</h3>
-          <p class="price">Desde $74,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Churumbela 0.35ct" data-type="churumbelas" data-price="Desde $32,500 MXN" data-desc="Hermosa Churumbela de Oro de 14kt , cuenta con 0.35ct de diamante natural calidad g vs2. Se fabrica en cualquier medida. Disponible también en oro rosa o amarillo Cotiza también en oro de 18k o platinum ventas@argollas.com" data-img="img/E9A0C9B6-8E9A-4BA9-B05C-0A850CC31130_20f2074e.jpg" data-url="https://littium.com/products/churumbela-0-35ct" data-alt="Churumbela 0.35ct">
-      <button class="card-hit" type="button" aria-label="Ver Churumbela 0.35ct">
-        <div class="card-media">
-          <img src="img/E9A0C9B6-8E9A-4BA9-B05C-0A850CC31130_20f2074e.jpg" alt="Churumbela 0.35ct" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">churumbelas</p>
-          <h3>Churumbela 0.35ct</h3>
-          <p class="price">Desde $32,500 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Lunette" data-type="churumbelas" data-price="Desde $25,000 MXN" data-desc="Hermosa Churumbela de Oro de 14kt , cuenta con 0.25ct de diamante natural calidad g vs2. Se fabrica en cualquier medida. Disponible también en oro rosa o amarillo Cotiza también en oro de 18k o platinum ventas@argollas.com" data-img="img/024DF39E-59E4-4A54-B261-E650FBE5127A_40d50d2f.jpg" data-url="https://littium.com/products/lunette" data-alt="Lunette">
-      <button class="card-hit" type="button" aria-label="Ver Lunette">
-        <div class="card-media">
-          <img src="img/024DF39E-59E4-4A54-B261-E650FBE5127A_40d50d2f.jpg" alt="Lunette" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">churumbelas</p>
-          <h3>Lunette</h3>
-          <p class="price">Desde $25,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Churumbela 0.70ct" data-type="churumbelas" data-price="Desde $45,000 MXN" data-desc="Hermosa Churumbela de Oro de 14kt , cuenta con 0.70ct de diamante natural calidad g vs2. Se fabrica en cualquier medida. Disponible también en oro rosa o amarillo Cotiza también en oro de 18k o platinum ventas@argollas.com" data-img="img/40ECE4B6-C566-4554-B657-BA92AADA3E09_9a2a5d14.jpg" data-url="https://littium.com/products/churumbela-0-70ct" data-alt="Churumbela 0.70ct">
-      <button class="card-hit" type="button" aria-label="Ver Churumbela 0.70ct">
-        <div class="card-media">
-          <img src="img/40ECE4B6-C566-4554-B657-BA92AADA3E09_9a2a5d14.jpg" alt="Churumbela 0.70ct" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">churumbelas</p>
-          <h3>Churumbela 0.70ct</h3>
-          <p class="price">Desde $45,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Curve 0.20 ct" data-type="churumbelas" data-price="Desde $23,000 MXN" data-desc="Hermosa Churumbela de Oro de 14kt , cuenta con 0.20ct de diamante natural calidad g vs2. Se fabrica en cualquier medida. Disponible también en oro rosa o amarillo Cotiza también en oro de 18k o platinum ventas@argollas.com" data-img="img/5CE920D8-5822-4A3F-97DB-D98FA462573F_31323330.jpg" data-url="https://littium.com/products/curve-0-20-ct" data-alt="Curve 0.20 ct">
-      <button class="card-hit" type="button" aria-label="Ver Curve 0.20 ct">
-        <div class="card-media">
-          <img src="img/5CE920D8-5822-4A3F-97DB-D98FA462573F_31323330.jpg" alt="Curve 0.20 ct" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">churumbelas</p>
-          <h3>Curve 0.20 ct</h3>
-          <p class="price">Desde $23,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Media Churumbela 1/4 Kilate" data-type="churumbelas" data-price="Desde $22,000 MXN" data-desc="Hermosa Churumbela de Oro de 14kt , cuenta con 0.25ct de diamante natural calidad g vs2. Se fabrica en cualquier medida. Disponible también en oro rosa o amarillo Cotiza también en oro de 18k o platinum ventas@argollas.com" data-img="img/5A6834A2-D6ED-4989-B337-E2D8016F8F73_a9918aa9.jpg" data-url="https://littium.com/products/media-churumbela-1-4-kilate" data-alt="Media Churumbela 1/4 Kilate">
-      <button class="card-hit" type="button" aria-label="Ver Media Churumbela 1/4 Kilate">
-        <div class="card-media">
-          <img src="img/5A6834A2-D6ED-4989-B337-E2D8016F8F73_a9918aa9.jpg" alt="Media Churumbela 1/4 Kilate" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">churumbelas</p>
-          <h3>Media Churumbela 1/4 Kilate</h3>
-          <p class="price">Desde $22,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-        </div>
-        <p class="section-more">Mostramos 8 de 10 productos de esta colección. <a href="https://littium.com/collections/churumbelas-de-diamante" target="_blank" rel="noopener">Ver todos en la tienda actual</a>.</p>
-      </div>
-    </section>
-    
-
-    <section class="section" id="arras">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">4 modelos</p>
-          <h2>Arras</h2>
-          <p class="lead">Arras de madera para la ceremonia.</p>
-        </header>
-        <div class="grid products">
-          
-    <article class="card" data-title="Arras Madera cl" data-type="Arras" data-price="Desde $2,000 MXN" data-desc="Elegante estuche de madera, en diferentes formas, tamaños y colores que contiene 13 monedas que los novios intercambian en la ceremonia nupcial y simbolizan la prosperidad.Cada moneda ha sido elaborada cuidando cada detalle de la imágen por lo que están muy bien definidas.Incluye también la charola y el pastillero para que puedas transportarlas de forma segura el día de tu boda.*Gratis el grabado de la charola para que puedas personalizarla." data-img="img/instasize-190711161550_be15b520.jpg" data-url="https://littium.com/products/arras-madera-cl" data-alt="Arras Madera cl">
-      <button class="card-hit" type="button" aria-label="Ver Arras Madera cl">
-        <div class="card-media">
-          <img src="img/instasize-190711161550_be15b520.jpg" alt="Arras Madera cl" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arras</p>
-          <h3>Arras Madera cl</h3>
-          <p class="price">Desde $2,000 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Arras Madera Caoba" data-type="Arras" data-price="Desde $1,200 MXN" data-desc="Elegante estuche de madera, en diferentes formas, tamaños y colores que contiene 13 monedas que los novios intercambian en la ceremonia nupcial y simbolizan la prosperidad.Cada moneda ha sido elaborada cuidando cada detalle de la imágen por lo que están muy bien definidas.Incluye también la charola y el pastillero para que puedas transportarlas de forma segura el día de tu boda.*Gratis el grabado de la charola para que puedas personalizarla." data-img="img/instasize-190711163241_ca6e5db5.jpg" data-url="https://littium.com/products/arras-madera-caoba" data-alt="Arras Madera Caoba">
-      <button class="card-hit" type="button" aria-label="Ver Arras Madera Caoba">
-        <div class="card-media">
-          <img src="img/instasize-190711163241_ca6e5db5.jpg" alt="Arras Madera Caoba" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arras</p>
-          <h3>Arras Madera Caoba</h3>
-          <p class="price">Desde $1,200 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Arras Madera" data-type="Arras" data-price="Desde $1,200 MXN" data-desc="Elegante estuche de madera, en diferentes formas, tamaños y colores que contiene 13 monedas que los novios intercambian en la ceremonia nupcial y simbolizan la prosperidad.Cada moneda ha sido elaborada cuidando cada detalle de la imágen por lo que están muy bien definidas.Incluye también la charola y el pastillero para que puedas transportarlas de forma segura el día de tu boda.*Gratis el grabado de la charola para que puedas personalizarla." data-img="img/instasize-190711161247_059dcb86.jpg" data-url="https://littium.com/products/arras-madera-1" data-alt="Arras Madera">
-      <button class="card-hit" type="button" aria-label="Ver Arras Madera">
-        <div class="card-media">
-          <img src="img/instasize-190711161247_059dcb86.jpg" alt="Arras Madera" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arras</p>
-          <h3>Arras Madera</h3>
-          <p class="price">Desde $1,200 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-
-    <article class="card" data-title="Arras Madera m" data-type="Arras" data-price="Desde $1,200 MXN" data-desc="Elegante estuche de madera, en diferentes formas, tamaños y colores que contiene 13 monedas que los novios intercambian en la ceremonia nupcial y simbolizan la prosperidad.Cada moneda ha sido elaborada cuidando cada detalle de la imágen por lo que están muy bien definidas.Incluye también la charola y el pastillero para que puedas transportarlas de forma segura el día de tu boda.*Gratis el grabado de la charola para que puedas personalizarla." data-img="img/instasize-190711162559_564b5cfb.jpg" data-url="https://littium.com/products/arras-madera" data-alt="Arras Madera m">
-      <button class="card-hit" type="button" aria-label="Ver Arras Madera m">
-        <div class="card-media">
-          <img src="img/instasize-190711162559_564b5cfb.jpg" alt="Arras Madera m" loading="lazy" width="600" height="600">
-        </div>
-        <div class="card-body">
-          <p class="eyebrow">Arras</p>
-          <h3>Arras Madera m</h3>
-          <p class="price">Desde $1,200 MXN</p>
-          <span class="text-link">Ver detalles</span>
-        </div>
-      </button>
-    </article>
-    
-        </div>
-        
-      </div>
-    </section>
-    
-
-    <section class="gift" id="regalo">
-      <div class="container gift-grid">
-        <figure>
-          <img src="img/tarjeta500_02bb453b.jpg" alt="Tarjeta de regalo">
-        </figure>
-        <div>
-          <p class="eyebrow">Un detalle</p>
-          <h2>Tarjeta de regalo</h2>
-          <p class="lead">¿Buscas un regalo para alguien especial pero no estás seguro de qué regalar? Dales el regalo que se merecen con una Tarjeta de Regalo de Littium Joyería. Se envían por correo electrónico y contienen instrucciones para canjearlas al momento de pagar. Las tarjetas de regalo no tienen tarifas adicionales o cargos extra.</p>
-          <p class="price">Desde $500 MXN</p>
-          <a class="btn btn-primary" href="https://littium.com/products/tarjeta-de-regalo" target="_blank" rel="noopener">Ver tarjeta de regalo</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section about" id="nosotros">
-      <div class="container about-grid">
-        <div>
-          <p class="eyebrow">Sobre Littium</p>
-          <h2>25 años haciendo joyería para bodas.</h2>
-          <p>Somos fabricantes directos de argollas de matrimonio y anillos de compromiso, todo elaborado artesanalmente. Trabajamos con diamantes GIA y hacemos diseños exclusivos.</p>
-        </div>
-        <blockquote>
-          <p>Tenemos la misión de poner al alcance del consumidor final la mayor variedad de productos de joyería para bodas a precios competitivos, conservando la calidad y el diseño que siempre nos ha distinguido durante 25 años.</p>
-          <cite>De la página Sobre Littium</cite>
-        </blockquote>
-      </div>
-    </section>
-
-    <section class="section contact" id="contacto">
-      <div class="container contact-grid">
-        <div>
-          <p class="eyebrow">Hablemos</p>
-          <h2>Pide una cotización o arma tu anillo.</h2>
-          <p class="lead">Cuéntanos el modelo, la medida y el material que te interesa. Te respondemos con el precio y los tiempos.</p>
-        </div>
-        <div class="contact-card">
-          <p><span class="label">Correo</span> <a href="mailto:Ventas@littium.com">Ventas@littium.com</a></p>
-          <p><span class="label">Teléfono</span> <a href="tel:+525584218419">55 8421 8419</a></p>
-          <p><span class="label">Dónde</span> Ciudad de México · tienda en línea</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:Ventas@littium.com?subject=Cotizaci%C3%B3n%20Littium">Escribir a ventas</a>
-            <a class="btn btn-ghost" href="tel:+525584218419">Llamar</a>
+        <div class="split-tail">
+          <div id="arras">
+            <h3 class="group-title">Arras</h3>
+            <p class="section-lead">Arras de madera para la ceremonia, desde $1,200 MXN. <a href="https://littium.com/collections/arras" target="_blank" rel="noopener">Ver las 4 en la tienda</a>.</p>
           </div>
-          <p class="note">También puedes pedir cotización por correo o teléfono. Un asesor te confirma medida, material y tiempos de entrega.</p>
+          <div id="regalos">
+            <h3 class="group-title">Regalos</h3>
+            <div class="grid grid-one">          <article class="card">
+            <a class="card-link" href="https://littium.com/products/tarjeta-de-regalo" target="_blank" rel="noopener">
+              <div class="card-media"><img src="img/tarjeta500_02bb453b.jpg" alt="Tarjeta de regalo" width="600" height="600" loading="lazy"></div>
+              <div class="card-body">
+                <p class="kicker">Regalo</p>
+                <h3>Tarjeta de regalo</h3>
+                <p class="price">Desde $500 MXN</p>
+              </div>
+            </a>
+          </article></div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
+  <footer class="footer" id="contacto">
+    <div class="wrap footer-grid">
       <div>
-        <img class="logo-foot" src="logo.png" alt="Littium Joyeros" width="200" height="60">
-        <p>Littium Joyería · Ciudad de México</p>
+        <p class="nav-brand">Littium</p>
+        <p>Joyería para bodas, elaborada artesanalmente en Ciudad de México.</p>
       </div>
-      <nav>
-        <p class="eyebrow">Colecciones</p>
-        <ul>
-          <li><a href="#compromiso">Anillos de compromiso</a></li>
-          <li><a href="#elyella">Argollas él y ella</a></li>
-          <li><a href="#clasicas">Argollas clásicas</a></li>
-          <li><a href="#titanio">Titanio</a></li>
-          <li><a href="#tungsteno">Tungsteno</a></li>
-          <li><a href="#churumbelas">Churumbelas</a></li>
-          <li><a href="#arras">Arras</a></li>
-        </ul>
-      </nav>
-      <nav>
-        <p class="eyebrow">Información</p>
-        <ul>
-          <li><a href="#nosotros">Sobre Littium</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-          <li><a href="https://littium.com/pages/formas-de-pago" target="_blank" rel="noopener">Formas de pago</a></li>
-          <li><a href="https://littium.com/pages/cambios-y-devoluciones" target="_blank" rel="noopener">Cambios y devoluciones</a></li>
-          <li><a href="https://littium.com/pages/politica-de-privacidad" target="_blank" rel="noopener">Política de privacidad</a></li>
-        </ul>
-      </nav>
+      <div>
+        <p class="kicker">Contacto</p>
+        <p><a href="mailto:Ventas@littium.com">Ventas@littium.com</a></p>
+        <p><a href="tel:+525584218419">55 8421 8419</a></p>
+        <p>Ciudad de México · tienda en línea</p>
+      </div>
+      <div>
+        <p class="kicker">Tienda actual</p>
+        <p><a href="https://littium.com" target="_blank" rel="noopener">littium.com</a></p>
+        <p><a href="https://littium.com/pages/sobre-littium" target="_blank" rel="noopener">Sobre Littium</a></p>
+      </div>
     </div>
-    <div class="container legal">
-      <p>Prueba de diseño. No es la tienda en vivo ni se puede comprar desde aquí. Los productos, precios e imágenes pertenecen a Littium Joyería (littium.com).</p>
-    </div>
+    <p class="legal wrap">Prueba de diseño. No es la tienda en vivo ni se puede comprar desde aquí. Productos, precios e imágenes de Littium Joyería.</p>
   </footer>
 
-  <div class="modal" id="modal" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
-      <img id="modal-img" alt="">
-      <div class="modal-body">
-        <p class="eyebrow" id="modal-type"></p>
-        <h2 id="modal-title"></h2>
-        <p class="price" id="modal-price"></p>
-        <p id="modal-desc"></p>
-        <a class="btn btn-primary" id="modal-link" href="#" target="_blank" rel="noopener">Ver en la tienda actual</a>
-      </div>
-    </div>
-  </div>
-
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
   <script src="app.js"></script>
+  <script type="module" src="scene.js"></script>
 </body>
 </html>

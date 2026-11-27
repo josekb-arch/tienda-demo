@@ -6,6 +6,4 @@ Demo estática de cómo podría verse la tienda de [Littium Joyería](https://li
 - No hay reseñas, premios ni productos inventados.
 - No se puede comprar desde esta página.
 
-Si GitHub Pages está activo, la demo queda en:
-
-https://josekb-arch.github.io/tienda-demo/
+Demo en vivo: https://josekb-arch.github.io/tienda-demo/
