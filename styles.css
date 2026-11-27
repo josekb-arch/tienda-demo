@@ -1,9 +1,10 @@
 :root {
-  --blush: #f4d4db;
-  --blush-deep: #efc8d0;
-  --ink: #222222;
-  --ink-soft: rgba(34, 34, 34, 0.72);
-  --pill: #1c1c1c;
+  --bg: #ffffff;
+  --ivory: #faf8f5;
+  --accent: #b8955a;
+  --ink: #1e1e1e;
+  --ink-soft: rgba(30, 30, 30, 0.72);
+  --pill: #1e1e1e;
   --serif: "Playfair Display", "Times New Roman", serif;
   --script: "Great Vibes", cursive;
   --sans: "Montserrat", system-ui, sans-serif;
@@ -15,7 +16,7 @@ html, body { margin: 0; padding: 0; }
 body {
   font-family: var(--sans);
   color: var(--ink);
-  background: linear-gradient(180deg, var(--blush) 0%, var(--blush-deep) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--ivory) 100%);
   background-attachment: fixed;
   line-height: 1.5;
   font-size: 16px;
@@ -96,6 +97,7 @@ button { font: inherit; color: inherit; }
   gap: 16px;
 }
 .nav-icons a { display: flex; line-height: 0; }
+.nav-links a:hover, .nav-icons a:hover, .nav-brand:hover { color: var(--accent); }
 .nav-toggle {
   display: flex;
   flex-direction: column;
@@ -123,7 +125,7 @@ button { font: inherit; color: inherit; }
   right: 0;
   top: 100%;
   padding: 10px 28px 24px;
-  background: color-mix(in srgb, var(--blush) 88%, white);
+  background: var(--ivory);
   align-items: center;
 }
 
@@ -178,6 +180,7 @@ button { font: inherit; color: inherit; }
   font-weight: 500;
   letter-spacing: 0.38em;
   text-transform: uppercase;
+  color: var(--accent);
 }
 .hero-stage h1,
 .section-title {
@@ -240,8 +243,8 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
   border: 1px solid var(--pill);
 }
-.btn-solid { background: var(--pill); color: var(--blush); }
-.btn-line { background: transparent; }
+.btn-solid { background: var(--pill); color: var(--ivory); }
+.btn-line { background: transparent; border-color: var(--accent); }
 
 .customize {
   position: absolute;
@@ -272,7 +275,7 @@ button { font: inherit; color: inherit; }
   padding: 0;
   box-shadow: 0 0 0 0 var(--ink);
 }
-.swatch.is-on { box-shadow: 0 0 0 1px var(--blush), 0 0 0 2px var(--ink); }
+.swatch.is-on { box-shadow: 0 0 0 1px var(--bg), 0 0 0 2px var(--accent); }
 .swatch[data-metal="yellow"] { background: #d4a44a; }
 .swatch[data-metal="rose"] { background: #c4877a; }
 .swatch[data-metal="white"] { background: #d5d3ce; }
@@ -306,7 +309,7 @@ button { font: inherit; color: inherit; }
 .grid-one { grid-template-columns: 1fr; max-width: 320px; }
 .card-link { text-decoration: none; display: block; }
 .card-media {
-  background: color-mix(in srgb, var(--blush) 40%, white);
+  background: var(--ivory);
   aspect-ratio: 1;
   overflow: hidden;
 }
@@ -336,7 +339,7 @@ button { font: inherit; color: inherit; }
 
 .footer {
   padding: 72px 0 32px;
-  border-top: 1px solid rgba(34, 34, 34, 0.12);
+  border-top: 1px solid rgba(30, 30, 30, 0.12);
 }
 .footer-grid { display: grid; gap: 32px; }
 .footer .nav-brand { display: inline-block; margin-bottom: 10px; }

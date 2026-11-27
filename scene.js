@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const METALS = {
@@ -12,6 +13,11 @@ const GEMS = {
   sapphire: new THREE.Color("#1e4ea3"),
   purple: new THREE.Color("#6a3aa0"),
 };
+
+const HDRI_URLS = [
+  "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/studio_small_09_1k.hdr",
+  "https://cdn.jsdelivr.net/gh/pmndrs/drei-assets@master/hdri/studio_small_03_1k.hdr",
+];
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isMobile = window.innerWidth < 860 || /Mobi|Android/i.test(navigator.userAgent);
@@ -45,6 +51,240 @@ function fallback() {
   setStage(4, true);
 }
 
+function smoothstep(e0, e1, x) {
+  const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+  return t * t * (3 - 2 * t);
+}
+
+/** Comfort-fit shank: D-shaped profile swept around Z, gap at the top for the head. */
+function createShankGeometry({
+  radius = 1,
+  thickness = 0.132,
+  width = 0.108,
+  tubularSegs = 160,
+  profileSegs = 24,
+  gap = 0,
+} = {}) {
+  const halfGap = gap / 2;
+  const closed = gap <= 0.0001;
+  const theta0 = closed ? 0 : Math.PI / 2 + halfGap;
+  const theta1 = closed ? Math.PI * 2 : Math.PI / 2 - halfGap + Math.PI * 2;
+  const arc = theta1 - theta0;
+
+  const profile = [];
+  for (let i = 0; i < profileSegs; i++) {
+    const a = (i / profileSegs) * Math.PI * 2;
+    const c = Math.cos(a);
+    const s = Math.sin(a);
+    const rx = c >= 0 ? thickness * 0.52 : thickness * 0.4;
+    const ry = width * 0.5;
+    profile.push(new THREE.Vector2(rx * c, ry * s));
+  }
+
+  const positions = [];
+  const rings = closed ? tubularSegs : tubularSegs + 1;
+  for (let i = 0; i < rings; i++) {
+    const t = i / tubularSegs;
+    const theta = theta0 + t * arc;
+    let taper = 1;
+    let lift = 0;
+    if (closed) {
+      const d = Math.abs(Math.atan2(Math.sin(theta - Math.PI / 2), Math.cos(theta - Math.PI / 2)));
+      const nearTop = 1 - smoothstep(0.2, 0.7, d);
+      taper = 1 - 0.16 * nearTop;
+      lift = 0.012 * nearTop;
+    } else {
+      const end = Math.min(t, 1 - t);
+      taper = 1 - 0.26 * (1 - smoothstep(0, 0.2, end));
+      lift = 0.05 * (1 - smoothstep(0.06, 0.22, end));
+    }
+    const ox = Math.cos(theta);
+    const oy = Math.sin(theta);
+    const cx = ox * (radius + lift);
+    const cy = oy * (radius + lift);
+    for (let j = 0; j < profileSegs; j++) {
+      const p = profile[j];
+      const u = p.x * taper;
+      const v = p.y * (0.92 + 0.08 * taper);
+      positions.push(cx + ox * u, cy + oy * u, v);
+    }
+  }
+
+  const indices = [];
+  const ringCount = closed ? tubularSegs : tubularSegs + 1;
+  const stitch = closed ? tubularSegs : tubularSegs;
+  for (let i = 0; i < stitch; i++) {
+    const i0 = i;
+    const i1 = closed ? (i + 1) % tubularSegs : i + 1;
+    for (let j = 0; j < profileSegs; j++) {
+      const a = i0 * profileSegs + j;
+      const b = i0 * profileSegs + ((j + 1) % profileSegs);
+      const c = i1 * profileSegs + j;
+      const d = i1 * profileSegs + ((j + 1) % profileSegs);
+      indices.push(a, c, b, b, c, d);
+    }
+  }
+
+  if (!closed) {
+    function ringCenter(ringIndex) {
+      let x = 0;
+      let y = 0;
+      let z = 0;
+      const base = ringIndex * profileSegs * 3;
+      for (let j = 0; j < profileSegs; j++) {
+        x += positions[base + j * 3];
+        y += positions[base + j * 3 + 1];
+        z += positions[base + j * 3 + 2];
+      }
+      return [x / profileSegs, y / profileSegs, z / profileSegs];
+    }
+    const si = positions.length / 3;
+    positions.push(...ringCenter(0));
+    const ei = positions.length / 3;
+    positions.push(...ringCenter(tubularSegs));
+    for (let j = 0; j < profileSegs; j++) {
+      const a = j;
+      const b = (j + 1) % profileSegs;
+      indices.push(si, b, a);
+      const a2 = tubularSegs * profileSegs + j;
+      const b2 = tubularSegs * profileSegs + ((j + 1) % profileSegs);
+      indices.push(ei, a2, b2);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+/** Round brilliant, 57 facets + tiny culet. Table +Y, culet −Y, girdle near y=0. */
+function createBrilliantCut(radius) {
+  const pos = [];
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const push = (p, q, r) => {
+    pos.push(p.x, p.y, p.z, q.x, q.y, q.z, r.x, r.y, r.z);
+  };
+  const ring = (n, r, y, off = 0) =>
+    Array.from({ length: n }, (_, i) => {
+      const a = off + (i / n) * Math.PI * 2;
+      return V(Math.cos(a) * r, y, Math.sin(a) * r);
+    });
+
+  const tableR = radius * 0.5;
+  const starR = radius * 0.76;
+  const crownH = radius * 0.32;
+  const girdleH = radius * 0.055;
+  const pavH = radius * 0.86;
+  const yTable = girdleH * 0.5 + crownH;
+  const yGup = girdleH * 0.5;
+  const yGdn = -girdleH * 0.5;
+  const yCulet = yGdn - pavH;
+  const yStar = yGup + crownH * 0.42;
+
+  const T = ring(8, tableR, yTable, Math.PI / 8);
+  const S = ring(8, starR, yStar, 0);
+  const GU = ring(16, radius, yGup, 0);
+  const GL = ring(16, radius, yGdn, 0);
+  const P = ring(8, radius * 0.52, yGdn - pavH * 0.45, Math.PI / 8);
+  const C = V(0, yCulet, 0);
+  const TC = V(0, yTable, 0);
+
+  for (let i = 0; i < 8; i++) push(TC, T[i], T[(i + 1) % 8]);
+
+  for (let i = 0; i < 8; i++) {
+    push(T[i], T[(i + 1) % 8], S[(i + 1) % 8]);
+  }
+
+  for (let i = 0; i < 8; i++) {
+    const s0 = S[i];
+    const s1 = S[(i + 1) % 8];
+    const gEven = GU[(2 * i) % 16];
+    const gMid = GU[(2 * i + 1) % 16];
+    const gNext = GU[(2 * i + 2) % 16];
+    push(T[i], s1, gMid);
+    push(s0, gEven, gMid);
+    push(s1, gMid, gNext);
+    push(s0, gMid, s1);
+  }
+
+  for (let i = 0; i < 16; i++) {
+    push(GU[i], GL[i], GU[(i + 1) % 16]);
+    push(GL[i], GL[(i + 1) % 16], GU[(i + 1) % 16]);
+  }
+
+  for (let i = 0; i < 8; i++) {
+    const g0 = GL[(2 * i) % 16];
+    const g1 = GL[(2 * i + 1) % 16];
+    const g2 = GL[(2 * i + 2) % 16];
+    const p0 = P[i];
+    const p1 = P[(i + 1) % 8];
+    push(g0, p0, g1);
+    push(g2, g1, p1);
+    push(g1, p0, p1);
+    push(p0, C, p1);
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+function createContactShadow(y = -1.12) {
+  const size = 256;
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(size / 2, size / 2, size * 0.08, size / 2, size / 2, size * 0.48);
+  g.addColorStop(0, "rgba(20, 16, 10, 0.32)");
+  g.addColorStop(0.45, "rgba(20, 16, 10, 0.1)");
+  g.addColorStop(1, "rgba(20, 16, 10, 0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  const tex = new THREE.CanvasTexture(c);
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.6, 2.2),
+    new THREE.MeshBasicMaterial({
+      map: tex,
+      transparent: true,
+      depthWrite: false,
+      opacity: 0.9,
+    })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = y;
+  mesh.renderOrder = -1;
+  return mesh;
+}
+
+function loadHdri(pmrem, scene) {
+  return new Promise((resolve) => {
+    const tryUrl = (i) => {
+      if (i >= HDRI_URLS.length) {
+        resolve(false);
+        return;
+      }
+      const loader = new RGBELoader();
+      loader.load(
+        HDRI_URLS[i],
+        (hdr) => {
+          const env = pmrem.fromEquirectangular(hdr).texture;
+          scene.environment = env;
+          hdr.dispose();
+          resolve(true);
+        },
+        undefined,
+        () => tryUrl(i + 1)
+      );
+    };
+    tryUrl(0);
+  });
+}
+
 async function main() {
   const canvas = document.getElementById("ring-canvas");
   if (!canvas || !webglOk()) {
@@ -56,7 +296,7 @@ async function main() {
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: !isMobile,
+      antialias: true,
       alpha: true,
       powerPreference: "high-performance",
       failIfMajorPerformanceCaveat: false,
@@ -66,121 +306,146 @@ async function main() {
     return;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMappingExposure = 0.95;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.08, 50);
-  camera.position.set(0.15, 1.35, 0.55);
-  camera.lookAt(0, 1.12, 0);
+  camera.position.set(-2.6, 1.85, 3.1);
+  camera.lookAt(0.2, 0.95, 0);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = env;
+  pmrem.compileEquirectangularShader();
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.background = null;
+  loadHdri(pmrem, scene).catch(() => {});
+
+  const key = new THREE.DirectionalLight(0xfff4e8, 0.28);
+  key.position.set(-3.2, 5.2, 3.6);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0xe8f0ff, 0.18);
+  rim.position.set(3.8, 1.6, -2.8);
+  scene.add(rim);
 
   const ring = new THREE.Group();
   scene.add(ring);
 
-  const segs = isMobile ? 80 : 128;
-  const radial = isMobile ? 20 : 32;
-  const bandGeom = new THREE.TorusGeometry(1, 0.145, radial, segs);
   const bandMat = new THREE.MeshPhysicalMaterial({
-    color: METALS.yellow.clone(),
+    color: METALS.white.clone(),
     metalness: 1,
-    roughness: 0.16,
-    envMapIntensity: 1.15,
-    clearcoat: 0.35,
-    clearcoatRoughness: 0.2,
+    roughness: 0.075,
+    envMapIntensity: 1.35,
+    clearcoat: 1,
+    clearcoatRoughness: 0.06,
   });
-  const band = new THREE.Mesh(bandGeom, bandMat);
+
+  const band = new THREE.Mesh(
+    createShankGeometry({
+      tubularSegs: isMobile ? 112 : 176,
+      profileSegs: isMobile ? 18 : 28,
+    }),
+    bandMat
+  );
   ring.add(band);
 
   const setting = new THREE.Group();
-  setting.position.set(0, 1, 0);
+  setting.position.set(0, 1.16, 0);
   ring.add(setting);
 
-  const prongGeom = new THREE.CylinderGeometry(0.009, 0.006, 0.07, 8);
+  const gallery = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.016, 14, 40), bandMat);
+  gallery.rotation.x = Math.PI / 2;
+  gallery.position.y = 0.05;
+  setting.add(gallery);
+
+  for (const sign of [-1, 1]) {
+    const from = new THREE.Vector3(sign * 0.2, -0.14, 0);
+    const to = new THREE.Vector3(sign * 0.11, 0.05, 0);
+    const mid = from.clone().add(to).multiplyScalar(0.5);
+    const dir = to.clone().sub(from);
+    const len = dir.length();
+    dir.normalize();
+    const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.048, len, 16), bandMat);
+    shoulder.position.copy(mid);
+    shoulder.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    setting.add(shoulder);
+  }
+
+  const STONE_R = 0.225;
+  const GIRDLE_Y = 0.11;
+
   for (let i = 0; i < 6; i++) {
-    const prong = new THREE.Mesh(prongGeom, bandMat);
-    const a = (i / 6) * Math.PI * 2 + 0.2;
-    prong.position.set(Math.cos(a) * 0.11, 0.175, Math.sin(a) * 0.11);
-    prong.lookAt(new THREE.Vector3(0, 0.32, 0).add(setting.position).sub(setting.position));
-    prong.position.y = 0.175;
-    const tip = new THREE.Vector3(0, 0.28, 0);
-    prong.lookAt(tip);
-    prong.rotateX(Math.PI / 2);
-    setting.add(prong);
+    const a = (i / 6) * Math.PI * 2 + Math.PI / 6;
+    const origin = new THREE.Vector3(Math.cos(a) * STONE_R * 1.08, GIRDLE_Y - 0.05, Math.sin(a) * STONE_R * 1.08);
+    const tipPos = new THREE.Vector3(Math.cos(a) * STONE_R * 0.82, GIRDLE_Y + 0.042, Math.sin(a) * STONE_R * 0.82);
+    const dir = tipPos.clone().sub(origin);
+    const len = dir.length();
+    dir.normalize();
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.013, len, 14), bandMat);
+    shaft.position.copy(origin).add(tipPos).multiplyScalar(0.5);
+    shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    setting.add(shaft);
+    const bead = new THREE.Mesh(new THREE.SphereGeometry(0.015, 16, 12), bandMat);
+    bead.position.copy(tipPos);
+    setting.add(bead);
   }
 
   const gemMats = [];
   function makeGemMat(color) {
-    const common = {
+    const params = {
       color: color.clone(),
       metalness: 0.05,
-      roughness: 0.045,
-      envMapIntensity: 2.2,
+      roughness: 0.03,
+      transmission: 0.72,
+      ior: 2.417,
+      thickness: 0.85,
+      specularIntensity: 1,
+      specularColor: new THREE.Color(0xffffff),
+      envMapIntensity: 2.15,
+      iridescence: 0.22,
+      iridescenceIOR: 2.5,
+      iridescenceThicknessRange: [120, 420],
+      clearcoat: 1,
+      clearcoatRoughness: 0.04,
+      transparent: true,
+      flatShading: true,
+      side: THREE.FrontSide,
     };
-    const mat = isMobile
-      ? new THREE.MeshStandardMaterial(common)
-      : new THREE.MeshPhysicalMaterial({
-          ...common,
-          transmission: 0.78,
-          thickness: 0.4,
-          ior: 2.4,
-          specularIntensity: 1,
-          clearcoat: 1,
-          clearcoatRoughness: 0.03,
-        });
+    if ("dispersion" in THREE.MeshPhysicalMaterial.prototype || true) {
+      params.dispersion = 0.05;
+    }
+    const mat = new THREE.MeshPhysicalMaterial(params);
+    if (!("dispersion" in mat)) {
+      /* older builds ignore the unknown key */
+    }
     gemMats.push(mat);
     return mat;
   }
 
-  function diamondGeometry(scale) {
-    const pts = [
-      new THREE.Vector2(0, 0.22),
-      new THREE.Vector2(0.06, 0.22),
-      new THREE.Vector2(0.15, 0.12),
-      new THREE.Vector2(0.17, 0.1),
-      new THREE.Vector2(0, -0.26),
-    ].map((v) => v.clone().multiplyScalar(scale));
-    return new THREE.LatheGeometry(pts, 8);
-  }
-
   const diamondMat = makeGemMat(GEMS.diamond);
-  const centerGem = new THREE.Mesh(diamondGeometry(0.7), diamondMat);
-  centerGem.position.y = 0.24;
-  centerGem.rotation.y = Math.PI / 8;
+  const centerGem = new THREE.Mesh(createBrilliantCut(STONE_R), diamondMat);
+  centerGem.position.y = GIRDLE_Y;
+  centerGem.rotation.y = Math.PI / 16;
   setting.add(centerGem);
 
-  const halo = isMobile ? 8 : 10;
-  const haloGeom = diamondGeometry(0.2);
-  for (let i = 0; i < halo; i++) {
-    const g = new THREE.Mesh(haloGeom, diamondMat);
-    const a = (i / halo) * Math.PI * 2;
-    g.position.set(Math.cos(a) * 0.2, 0.12, Math.sin(a) * 0.2);
-    g.rotation.y = a;
-    g.rotation.x = 0.35;
-    setting.add(g);
-  }
-
-  /* solitaire + halo only, no pavé spikes */
+  ring.add(createContactShadow(-1.12));
 
   const look = new THREE.Vector3();
   const camFrom = new THREE.Vector3();
   const camTo = new THREE.Vector3();
   const lookFrom = new THREE.Vector3();
   const lookTo = new THREE.Vector3();
-  const metalColor = METALS.yellow.clone();
+  const metalColor = METALS.white.clone();
   const gemColor = GEMS.diamond.clone();
   let userLockedMetal = false;
-  let currentMetal = "yellow";
+  let currentMetal = "white";
 
   const shots = {
-    close: { cam: [-2.6, 1.85, 3.1], look: [0.2, 0.95, 0], ring: [0.12, 0.4, 0.04] },
+    close: isMobile
+      ? { cam: [-1.6, 2.25, 4.5], look: [0.15, 1.72, 0], ring: [0.1, 0.35, 0.04] }
+      : { cam: [-2.6, 1.85, 3.1], look: [0.2, 0.95, 0], ring: [0.12, 0.4, 0.04] },
     mid: { cam: [0.15, 1.1, 4.4], look: [0.1, 0.15, 0], ring: [0.12, 0.55, 0.06] },
     rose: { cam: [1.7, 0.75, 3.9], look: [0.05, 0.08, 0], ring: [0.35, 1.05, 0.18] },
     purple: { cam: [0.25, 1.5, 4.4], look: [0, 0.08, 0], ring: [0.1, 1.65, -0.1] },
@@ -201,9 +466,14 @@ async function main() {
 
   function applyGemColor(color) {
     gemColor.copy(color);
+    const hsl = { h: 0, s: 0, l: 0 };
+    color.getHSL(hsl);
+    const isDiamond = hsl.s < 0.18;
     for (const m of gemMats) {
       m.color.copy(color);
       if ("attenuationColor" in m) m.attenuationColor.copy(color);
+      if ("transmission" in m) m.transmission = isDiamond ? 0.72 : 0.58;
+      if ("dispersion" in m) m.dispersion = isDiamond ? 0.06 : 0.02;
     }
   }
 
@@ -218,13 +488,13 @@ async function main() {
 
   function applyProgress(p) {
     state.p = p;
-    let cam = new THREE.Vector3();
-    let target = new THREE.Vector3();
+    const cam = new THREE.Vector3();
+    const target = new THREE.Vector3();
 
     if (p < 0.22) {
       const t = p / 0.22;
       lerpShot(shots.close, shots.mid, t * t, cam, target, ringRot);
-      if (!userLockedMetal) applyMetal("yellow");
+      if (!userLockedMetal) applyMetal("white");
       applyGemColor(GEMS.diamond);
       setting.visible = true;
       setting.scale.setScalar(1);
@@ -232,9 +502,9 @@ async function main() {
       const t = (p - 0.22) / 0.26;
       lerpShot(shots.mid, shots.rose, t, cam, target, ringRot);
       if (!userLockedMetal) {
-        metalColor.copy(METALS.yellow).lerp(METALS.rose, t);
+        metalColor.copy(METALS.white).lerp(METALS.rose, t);
         bandMat.color.copy(metalColor);
-        currentMetal = t > 0.5 ? "rose" : "yellow";
+        currentMetal = t > 0.5 ? "rose" : "white";
       }
       applyGemColor(new THREE.Color().copy(GEMS.diamond).lerp(GEMS.sapphire, t));
       setting.visible = true;
@@ -264,15 +534,10 @@ async function main() {
     camera.lookAt(look);
     ring.rotation.set(ringRot[0], ringRot[1], ringRot[2]);
 
-    const s1 = p < 0.2;
-    const s2 = p >= 0.24 && p < 0.46;
-    const s3 = p >= 0.5 && p < 0.7;
-    const s4 = p >= 0.82;
     fadeStage(1, stageWeight(p, -0.05, 0.0, 0.16, 0.24));
     fadeStage(2, stageWeight(p, 0.24, 0.3, 0.4, 0.48));
     fadeStage(3, stageWeight(p, 0.5, 0.56, 0.66, 0.74));
     fadeStage(4, stageWeight(p, 0.8, 0.86, 1, 1));
-    void s1; void s2; void s3; void s4;
   }
 
   function stageWeight(p, inA, inB, outA, outB) {
@@ -296,11 +561,9 @@ async function main() {
   }
 
   function resize() {
-    const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || window.innerHeight;
     const sticky = canvas.parentElement;
-    const rw = sticky ? sticky.clientWidth : w;
-    const rh = sticky ? sticky.clientHeight : h;
+    const rw = sticky ? sticky.clientWidth : canvas.clientWidth || window.innerWidth;
+    const rh = sticky ? sticky.clientHeight : canvas.clientHeight || window.innerHeight;
     renderer.setSize(rw, rh, false);
     camera.aspect = rw / Math.max(1, rh);
     camera.updateProjectionMatrix();
@@ -351,7 +614,6 @@ async function main() {
   }
 
   gsap.registerPlugin(ScrollTrigger);
-  const holder = { p: 0 };
   applyProgress(0);
   render();
 
@@ -363,7 +625,6 @@ async function main() {
     pinSpacing: false,
     scrub: 0.65,
     onUpdate(self) {
-      holder.p = self.progress;
       applyProgress(self.progress);
     },
   });
